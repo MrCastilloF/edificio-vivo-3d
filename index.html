@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050b12">
+  <title>EDIFICIO VIVO · Demo 3D interactiva</title>
+  <meta name="description" content="Demo 3D interactiva de un edificio conectado de seis niveles: exploración por pisos, núcleo FortiGate-100F y flujo de logs hacia FortiAnalyzer Cloud.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%2308141e'/%3E%3Cpath d='M22 4 38 13v18L22 40 6 31V13Z' fill='none' stroke='%2355e4ff' stroke-width='2'/%3E%3Cpath d='M14 29V16.5l4-2.4v12.4L14 29Zm6.2-3.1V14.1l4-2.3v11.6l-4 2.5Zm6.2-3.6V12l4-2.3v9.8l-4 2.8Z' fill='%2355e4ff'/%3E%3Ccircle cx='33' cy='13' r='2.2' fill='%23ff5d70'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <path d="M22 3.5 39 13v18L22 40.5 5 31V13Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M14 29V16.5l4-2.4v12.4L14 29Zm6.2-3.1V14.1l4-2.3v11.6l-4 2.5Zm6.2-3.6V12l4-2.3v9.8l-4 2.8Z" fill="currentColor"/>
+            <circle cx="33" cy="13" r="2.1" fill="#ff5a6c"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <strong>EDIFICIO<span>VIVO</span></strong>
+          <small>GEMELO DIGITAL · DEMO CONCEPTUAL</small>
+        </div>
+      </div>
+      <div class="topbar-center" aria-hidden="true">
+        <span class="topbar-rule"></span>
+        <span>DEMO INTERACTIVA · EDIFICIO CONECTADO</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="btnReset" type="button" title="Volver a la vista general">
+          <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span>Vista general</span>
+        </button>
+        <button class="btn play" id="btnPlay" type="button" aria-pressed="false" title="Reproducir recorrido (Espacio)">
+          <svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg>
+          <svg class="ico ico-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <span id="btnPlayText">Reproducir recorrido</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar sidebar-left" aria-label="Presentación y exploración del edificio">
+        <div class="intro">
+          <p class="eyebrow"><span></span>UNA MAQUETA CONCEPTUAL EN 3D</p>
+          <h1>El edificio,<br><em>en movimiento.</em></h1>
+          <p class="lede">Seis niveles conectados. Explora su arquitectura, aisla cada piso y sigue el viaje de los eventos hasta la nube.</p>
+        </div>
+
+        <section class="panel floors-panel" aria-labelledby="floorsTitle">
+          <div class="panel-head">
+            <h2 id="floorsTitle"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Niveles</h2>
+            <span class="count" id="floorCount">06</span>
+          </div>
+          <div class="floor-list" id="floorList" role="group" aria-label="Seleccionar un nivel"></div>
+          <p class="micro">Distribución ilustrativa · no corresponde a planos del cliente.</p>
+        </section>
+
+        <section class="panel controls-panel" aria-labelledby="controlsTitle">
+          <div class="panel-head">
+            <h2 id="controlsTitle"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>Exploración</h2>
+            <output class="range-output" id="explodeValue" for="explode">60 %</output>
+          </div>
+          <label class="range-label" for="explode">Separación de pisos</label>
+          <input id="explode" type="range" min="0" max="100" value="60" step="1" aria-label="Separación vertical de los pisos">
+          <div class="range-ends" aria-hidden="true"><span>Edificio</span><span>Explosión</span></div>
+          <div class="switches">
+            <button class="switch is-on" id="toggleFlows" type="button" role="switch" aria-checked="true"><span></span>Flujos de datos</button>
+            <button class="switch" id="toggleGlass" type="button" role="switch" aria-checked="false"><span></span>Fachada de vidrio</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="viewport" id="viewport" aria-label="Escena 3D interactiva del edificio">
+        <canvas id="scene" aria-label="Edificio de seis pisos en tres dimensiones. Arrastra para orbitar, usa la rueda para acercar y selecciona pisos o etiquetas para explorar."></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="hud-top">
+          <span class="live-chip"><i></i>MAQUETA CONCEPTUAL</span>
+        </div>
+        <span class="hud-hint"><svg class="ico" aria-hidden="true"><use href="#i-orbit"/></svg>ARRASTRA · ORBITA · ACERCA</span>
+        <div class="scene-label" id="sceneCaption" aria-live="polite">
+          <span class="scene-step" id="captionStep">01 / 05</span>
+          <div><strong id="captionTitle">El edificio completo</strong><small id="captionSub">Arquitectura, interiores y una historia que empieza a moverse</small></div>
+        </div>
+        <div class="labels" id="labels" aria-hidden="true"></div>
+        <div class="loader" id="loader" role="status" aria-live="polite">
+          <div class="loader-core">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3.5 39 13v18L22 40.5 5 31V13Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 29V16.5l4-2.4v12.4L14 29Zm6.2-3.1V14.1l4-2.3v11.6l-4 2.5Zm6.2-3.6V12l4-2.3v9.8l-4 2.8Z" fill="currentColor"/></svg>
+            <p>CONSTRUYENDO LA ESCENA</p>
+            <div class="loader-bar"><span id="loaderBar"></span></div>
+            <small id="loaderPct">0 %</small>
+          </div>
+        </div>
+        <div class="error-box" id="errorBox" role="alert" hidden>
+          <strong>No se pudo cargar la maqueta.</strong>
+          <p>Sirve esta carpeta por HTTP local, por ejemplo <code>python -m http.server 4173</code>, y abre <code>http://localhost:4173</code>.</p>
+        </div>
+      </section>
+
+      <aside class="sidebar sidebar-right" aria-label="Información de la vista seleccionada">
+        <section class="panel story-panel" id="storyPanel" aria-live="polite">
+          <div class="story-top">
+            <span class="story-tag" id="storyTag">VISIÓN GENERAL</span>
+            <span class="story-index" id="storyIndex">01 / 05</span>
+          </div>
+          <h2 id="storyTitle">El edificio completo</h2>
+          <p id="storyText">Una torre de seis niveles contada en capas: arquitectura, interiores y tecnología. Desliza la separación para abrirla como una maqueta viva.</p>
+          <div class="story-tags" id="storyTags"></div>
+          <div class="story-foot">
+            <span class="pulse-dot"></span>
+            <span id="storyFoot">Vista inmersiva · recorrido guiado disponible</span>
+          </div>
+        </section>
+
+        <section class="panel scope-panel" id="scopePanel" aria-labelledby="scopeTitle">
+          <div class="panel-head">
+            <h2 id="scopeTitle"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>La capa técnica</h2>
+            <span class="count soft">BOM</span>
+          </div>
+          <p class="scope-lead">La maqueta conecta la narrativa con el alcance real de FortiAnalyzer Cloud.</p>
+          <div class="scope-flow" aria-label="FortiGate 100F hacia FortiAnalyzer Cloud">
+            <span>FORTIGATE-100F</span><i></i><span>NUBE</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Suscripción base</dt><dd>12 meses</dd></div>
+            <div><dt>Capacidad licenciada</dt><dd><b>6 GB/día</b><small>1 GB/día + add-on de 5 GB/día</small></dd></div>
+            <div><dt>Retención por defecto</dt><dd>3 meses analítica<small>12 meses de archivo</small></dd></div>
+          </dl>
+          <p class="micro">Datos del BOM FortiAnalyzer 2.0 y documentación Fortinet. La distribución, ambientación y flujos son ilustrativos.</p>
+        </section>
+
+        <div class="credits">
+          <span>DEMO INTERACTIVA</span><span>Three.js · Blender</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="timeline-wrap" aria-label="Recorrido guiado">
+      <div class="timeline-label"><span class="live-dot"></span><div><small>RECORRIDO</small><strong id="tourState">Explora libremente</strong></div></div>
+      <div class="timeline" id="timeline" role="group" aria-label="Etapas del recorrido"></div>
+      <div class="timeline-progress" aria-hidden="true"><span id="tourProgress"></span></div>
+    </footer>
+  </div>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5.5 8.5V4m0 0H10M5.5 4A9 9 0 1 1 4 15.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-8.6 8.4L12 16l8.6-4.6M4 16.8 12 21l8-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 21v-7m0-3V3m7 18v-4m0-3V3m7 18v-9m0-3V3M2 11h6M9 14h6m4-2h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('errorBox').hidden = false;
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

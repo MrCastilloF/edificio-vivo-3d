@@ -1,0 +1,12 @@
+{
+  "name": "edificio-vivo-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EDIFICIO VIVO: demo 3D interactiva autocontenida de un edificio conectado de seis niveles con Three.js y Blender.",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "open": "node serve.mjs --open",
+    "verify": "node scripts/verificar.mjs"
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "http": 200,
+  "desktop": {
+    "initial": {
+      "state": {
+        "stage": 0,
+        "selectedFloor": null,
+        "explode": 0.52,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 60,
+      "storyTitle": "El edificio completo",
+      "storyIndex": "01 / 05",
+      "caption": "El edificio",
+      "activeFloor": null,
+      "activeStage": "0",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "stage1": {
+      "state": {
+        "stage": 1,
+        "selectedFloor": null,
+        "explode": 0.94,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 58,
+      "storyTitle": "Seis niveles, una lectura en capas",
+      "storyIndex": "02 / 05",
+      "caption": "Seis niveles",
+      "activeFloor": null,
+      "activeStage": "1",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "stage2": {
+      "state": {
+        "stage": 2,
+        "selectedFloor": 0,
+        "explode": 0.55,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 60,
+      "storyTitle": "El núcleo: FortiGate-100F",
+      "storyIndex": "03 / 05",
+      "caption": "El núcleo",
+      "activeFloor": "0",
+      "activeStage": "2",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "stage3": {
+      "state": {
+        "stage": 3,
+        "selectedFloor": null,
+        "explode": 0.78,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 47,
+      "storyTitle": "Los eventos viajan por el edificio",
+      "storyIndex": "04 / 05",
+      "caption": "El flujo",
+      "activeFloor": null,
+      "activeStage": "3",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "stage4": {
+      "state": {
+        "stage": 4,
+        "selectedFloor": null,
+        "explode": 0.52,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 60,
+      "storyTitle": "Visibilidad centralizada en la nube",
+      "storyIndex": "05 / 05",
+      "caption": "La nube",
+      "activeFloor": null,
+      "activeStage": "4",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "floor0": {
+      "state": {
+        "stage": -1,
+        "selectedFloor": 0,
+        "explode": 0.55,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 52,
+      "storyTitle": "Acceso y recepción",
+      "storyIndex": "01 / 06",
+      "caption": "Acceso y recepción",
+      "activeFloor": "0",
+      "activeStage": null,
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "floor2": {
+      "state": {
+        "stage": -1,
+        "selectedFloor": 2,
+        "explode": 0.55,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 53,
+      "storyTitle": "Consultorios",
+      "storyIndex": "03 / 06",
+      "caption": "Consultorios",
+      "activeFloor": "2",
+      "activeStage": null,
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "floor5": {
+      "state": {
+        "stage": -1,
+        "selectedFloor": 5,
+        "explode": 0.55,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 60,
+      "storyTitle": "Centro de datos",
+      "storyIndex": "06 / 06",
+      "caption": "Centro de datos",
+      "activeFloor": "5",
+      "activeStage": null,
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "glass": {
+      "state": {
+        "stage": 0,
+        "selectedFloor": null,
+        "explode": 0,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 56,
+      "storyTitle": "El edificio completo",
+      "storyIndex": "01 / 05",
+      "caption": "El edificio",
+      "activeFloor": null,
+      "activeStage": "0",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "manual": {
+      "state": {
+        "stage": 0,
+        "selectedFloor": null,
+        "explode": 0.8,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 56,
+      "storyTitle": "El edificio completo",
+      "storyIndex": "01 / 05",
+      "caption": "El edificio",
+      "activeFloor": null,
+      "activeStage": "0",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ],
+      "flowsChecked": "false",
+      "explodeLabel": "80 %"
+    },
+    "afterPlay": {
+      "state": {
+        "stage": 1,
+        "selectedFloor": null,
+        "explode": 0.9391947683578413,
+        "playing": true,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 44,
+      "storyTitle": "Seis niveles, una lectura en capas",
+      "storyIndex": "02 / 05",
+      "caption": "Seis niveles",
+      "activeFloor": null,
+      "activeStage": "1",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ],
+      "btnPressed": "true"
+    },
+    "paused": {
+      "stage": 1,
+      "playing": false,
+      "btnPressed": "false"
+    },
+    "pin": {
+      "state": {
+        "stage": -1,
+        "selectedFloor": 3,
+        "explode": 0.5488052876939785,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 38,
+      "storyTitle": "Laboratorio clínico",
+      "storyIndex": "04 / 06",
+      "caption": "Laboratorio clínico",
+      "activeFloor": "3",
+      "activeStage": null,
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "escape": {
+      "state": {
+        "stage": 0,
+        "selectedFloor": null,
+        "explode": 0.5202975758845378,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          754,
+          766
+        ]
+      },
+      "fps": 41,
+      "storyTitle": "El edificio completo",
+      "storyIndex": "01 / 05",
+      "caption": "El edificio",
+      "activeFloor": null,
+      "activeStage": "0",
+      "bodyScroll": [
+        1440,
+        1440,
+        900,
+        900
+      ]
+    },
+    "rafFps": 57
+  },
+  "mobile": {
+    "initial": {
+      "state": {
+        "stage": 0,
+        "selectedFloor": null,
+        "explode": 0.52,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          370,
+          488
+        ]
+      },
+      "fps": 32,
+      "storyTitle": "El edificio completo",
+      "storyIndex": "01 / 05",
+      "caption": "El edificio",
+      "activeFloor": null,
+      "activeStage": "0",
+      "bodyScroll": [
+        390,
+        390,
+        1893,
+        844
+      ]
+    },
+    "flow": {
+      "state": {
+        "stage": 3,
+        "selectedFloor": null,
+        "explode": 0.78,
+        "playing": false,
+        "floors": 6,
+        "canvas": [
+          370,
+          488
+        ]
+      },
+      "fps": 27,
+      "storyTitle": "Los eventos viajan por el edificio",
+      "storyIndex": "04 / 05",
+      "caption": "El flujo",
+      "activeFloor": null,
+      "activeStage": "3",
+      "bodyScroll": [
+        390,
+        390,
+        1931,
+        844
+      ]
+    },
+    "logs": []
+  },
+  "logs": []
+}

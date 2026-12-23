@@ -1,0 +1,46 @@
+{
+  "nombre": "Edificio conectado — maqueta conceptual",
+  "niveles": [
+    {
+      "id": 1,
+      "nombre": "Acceso y recepción",
+      "slug": "acceso"
+    },
+    {
+      "id": 2,
+      "nombre": "Administración",
+      "slug": "administracion"
+    },
+    {
+      "id": 3,
+      "nombre": "Consultorios",
+      "slug": "consultorios"
+    },
+    {
+      "id": 4,
+      "nombre": "Laboratorio clínico",
+      "slug": "laboratorio"
+    },
+    {
+      "id": 5,
+      "nombre": "Educación y bienestar",
+      "slug": "educacion"
+    },
+    {
+      "id": 6,
+      "nombre": "Centro de datos",
+      "slug": "datos"
+    }
+  ],
+  "unidades": "metros (1 blender unit = 1 m)",
+  "geometria": {
+    "ancho": 15.6,
+    "fondo": 9.6,
+    "altura_entre_pisos": 3.38,
+    "base_z": 0.18,
+    "objetos_malla": 136,
+    "poligonos_aproximados": 46388
+  },
+  "nota": "Maqueta conceptual e ilustrativa. La distribucion, ambientacion y flujos no corresponden a planos reales del cliente.",
+  "exportado": "glTF 2.0 binario Y-up, materiales PBR y emisivos; sin luces ni camaras."
+}
